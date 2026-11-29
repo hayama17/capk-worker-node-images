@@ -101,6 +101,14 @@
         "minor"
       ],
       "enabled": false
+    },
+    {
+      "description": "Propose the patch of every published minor in one PR",
+      "matchDepNames": [
+        "kubernetes/kubernetes"
+      ],
+      "separateMinorPatch": true,
+      "groupName": "Kubernetes patches"
     }
   ],
   "customDatasources": {
