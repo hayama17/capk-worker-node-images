@@ -78,11 +78,11 @@ The registry holds the images that can be used now. The [releases](https://githu
 | Archived | Replaced by a newer patch. Not rebuilt | 1, so existing clusters can still add workers |
 | End of life | Minor out of upstream support | Removed by hand, after an announcement |
 
-Every Monday the images are rebuilt, and builds past these limits are removed. Provenance and SBOM are kept as long as their image. **A pinned build tag or digest stops resolving once that build is retired**, so mirror it if you need it for longer.
+Every Tuesday the images are rebuilt, and builds past these limits are removed. Provenance and SBOM are kept as long as their image. **A pinned build tag or digest stops resolving once that build is retired**, so mirror it if you need it for longer.
 
 ## Build your own
 
-Fork the repository, enable Actions, list the versions you want in [`build.yml`](.github/workflows/build.yml), and run it. It publishes to the GHCR of the fork from `main`, and only builds and tests from other branches. On `main` it also rebuilds every Monday and removes old builds.
+Fork the repository, enable Actions, list the versions you want in [`build.yml`](.github/workflows/build.yml), and run it. It publishes to the GHCR of the fork from `main`, and only builds and tests from other branches. On `main` it also rebuilds every Tuesday and removes old builds.
 
 ```bash
 gh workflow run build.yml -R <you>/capk-worker-node-images
