@@ -85,13 +85,6 @@
       "allowedVersions": "/^v1\\.4\\./"
     },
     {
-      "description": "image-builder requires ~> 1.1.0",
-      "matchDepNames": [
-        "hashicorp/packer-plugin-qemu"
-      ],
-      "allowedVersions": "/^v1\\.1\\./"
-    },
-    {
       "description": "Add new Kubernetes minors by hand",
       "matchDepNames": [
         "kubernetes/kubernetes"
@@ -113,7 +106,8 @@
     {
       "description": "Later releases have no assets on GitHub, so the asset lookup fails",
       "matchDepNames": [
-        "hashicorp/packer-plugin-ansible"
+        "hashicorp/packer-plugin-ansible",
+        "hashicorp/packer-plugin-qemu"
       ],
       "allowedVersions": "<=1.1.3"
     }
