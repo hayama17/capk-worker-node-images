@@ -28,7 +28,7 @@ jobs:
   release:
     if: github.ref == 'refs/heads/main'
     needs: image
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     permissions:
       contents: write
     steps:
@@ -45,7 +45,7 @@ jobs:
   retire:
     if: github.ref == 'refs/heads/main'
     needs: release
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     permissions:
       contents: read
       packages: write
