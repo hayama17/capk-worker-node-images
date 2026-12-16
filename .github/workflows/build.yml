@@ -13,6 +13,7 @@ jobs:
       matrix:
         os: [ubuntu-2404-minimal]
         version:
+          - v1.38.0
           - v1.37.3
           - v1.36.7
           - v1.35.11
