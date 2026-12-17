@@ -8,7 +8,7 @@
   ],
   "timezone": "Asia/Tokyo",
   "prBodyNotes": [
-    "Run the `build` workflow on this branch before merging. It publishes only from `main`."
+    "The `build` workflow runs on this PR. It publishes only from `main`, every Tuesday."
   ],
   "customManagers": [
     {
@@ -70,6 +70,23 @@
     }
   ],
   "packageRules": [
+    {
+      "description": "Merge what the build checks, once upstream has had time to pull a bad release",
+      "matchUpdateTypes": [
+        "minor",
+        "patch",
+        "digest"
+      ],
+      "minimumReleaseAge": "3 days",
+      "automerge": true
+    },
+    {
+      "description": "The Ubuntu stream has no release dates, and the build checks the signature of Ubuntu",
+      "matchDatasources": [
+        "custom.ubuntu-minimal"
+      ],
+      "minimumReleaseAge": null
+    },
     {
       "description": "Stay on the LTS line",
       "matchDepNames": [

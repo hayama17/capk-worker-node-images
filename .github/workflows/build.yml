@@ -2,6 +2,8 @@ name: build
 # No inputs: provenance does not record them, so the commit alone has to determine the build
 on:
   workflow_dispatch:
+  # Only checks: pushing, signing and releasing run on main alone
+  pull_request:
   schedule:
     - cron: "0 3 * * 2"
 permissions: {}
@@ -26,6 +28,16 @@ jobs:
     with:
       os: ${{ matrix.os }}
       version: ${{ matrix.version }}
+  # The one check the ruleset requires, whatever versions the matrix lists
+  build-ok:
+    if: always()
+    needs: image
+    runs-on: ubuntu-26.04
+    permissions: {}
+    steps:
+      - env:
+          RESULT: ${{ needs.image.result }}
+        run: '[[ "$RESULT" == success ]]'
   release:
     if: github.ref == 'refs/heads/main'
     needs: image
