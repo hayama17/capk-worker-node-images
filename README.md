@@ -56,7 +56,7 @@ A template that pins a retired build can no longer create machines, so move to a
 - containerd, runc, crictl and the CNI plugins
 - `qemu-guest-agent`
 
-Each [release](https://github.com/hayama17/capk-worker-node-images/releases) lists their versions. They are pinned with checksums in [`versions.env`](versions.env) and updated by Renovate.
+Each [release](https://github.com/hayama17/capk-worker-node-images/releases) lists their versions. They are pinned with checksums in [`versions.env`](versions.env) and updated by Renovate. Minor and patch updates merge by themselves once the build passes and the release is three days old.
 
 ## What is tested
 
